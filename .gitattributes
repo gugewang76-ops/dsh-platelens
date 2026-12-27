@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+lib/client.js -diff linguist-generated=true
+NOTICES.md linguist-generated=true
+package-lock.json linguist-generated=true
+NOTICES.md -text -whitespace

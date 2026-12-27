@@ -1,0 +1,110 @@
+{
+  "name": "dsh-platelens",
+  "version": "0.1.0",
+  "description": "酶标仪数据分析助手 · PlateLens for DeepSeek Harness. Import plate reader data, review wells, calculate results and export plots and workbooks.",
+  "type": "module",
+  "author": "gugewang76-ops",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gugewang76-ops/dsh-platelens.git"
+  },
+  "homepage": "https://github.com/gugewang76-ops/dsh-platelens#readme",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "酶标仪",
+    "plate-reader",
+    "ELISA",
+    "BCA",
+    "CCK-8",
+    "PlateLens",
+    "CCK8",
+    "IC50",
+    "4PL",
+    "5PL",
+    "Bradford",
+    "DPPH",
+    "LDH",
+    "MTT",
+    "荧光",
+    "双荧光素酶",
+    "微孔板",
+    "酶标仪数据分析助手",
+    "标准曲线",
+    "布板",
+    "Excel",
+    "microplate",
+    "plate-reader-data"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "src/wire.js",
+    "src/assist.js",
+    "src/language.js",
+    "src/math.js",
+    "src/engine.js",
+    "src/endpoints.js",
+    "src/project.js",
+    "lib/client.js",
+    "locale",
+    "assets/icon.svg",
+    "assets/icon.png",
+    "skills/platelens",
+    "PRIVACY.md",
+    "METHODS.md",
+    "NOTICES.md",
+    "docs/GUIDE.md",
+    "docs/VERIFICATION.md",
+    "docs/qa-requirements.txt",
+    "docs/images"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-react",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-gateway",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "ui": "node scripts/ui.mjs",
+    "examples": "node scripts/examples.mjs",
+    "packaging": "npm run build && npm test && npm run examples && npm pack --pack-destination build"
+  },
+  "devDependencies": {
+    "@e965/xlsx": "0.20.3",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "lucide-react": "0.577.0",
+    "playwright-core": "1.66.1",
+    "prettier": "3.6.2",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "unpdf": "3.1.0"
+  }
+}

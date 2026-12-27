@@ -1,0 +1,1000 @@
+.plx {
+  & input:not([type='checkbox']):not([type='file']),
+  & textarea,
+  & select {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 13.5px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--stroke);
+    border-radius: 9px;
+    min-height: 37px;
+    padding: 8px 11px;
+    line-height: 1.5;
+  }
+  & .plfield :is(input, select, textarea, .plselect),
+  & textarea {
+    width: 100%;
+  }
+  & .plfield > .plrow {
+    flex-wrap: nowrap;
+  }
+  & .plfield > .plrow input {
+    flex: 1;
+    width: 0;
+  }
+  & input::placeholder,
+  & textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+  }
+  & textarea {
+    resize: vertical;
+    min-height: 64px;
+    max-height: 360px;
+    line-height: 1.7;
+  }
+  & input:not([type='file']):focus,
+  & textarea:focus,
+  & select:focus,
+  & .lefttools .plselect select:focus {
+    box-shadow: 0 0 0 3px #438af61e;
+    outline: none;
+    border-color: var(--accent);
+  }
+  & input:disabled,
+  & select:disabled {
+    opacity: 0.65;
+    background: var(--table);
+    cursor: default;
+  }
+  & .plselect {
+    position: relative;
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+  }
+  & .plselect select {
+    padding: 7px 33px 7px 11px;
+    appearance: none;
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  & .plselect option {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  & .plselect svg {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--sub);
+  }
+  & .plotcard .plhead .plselect select {
+    font-size: 12.5px;
+    max-width: min(40cqi, 190px);
+    min-height: 32px;
+    padding-block: 5px;
+    border-color: var(--line);
+  }
+  & .plfield {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--sub);
+    font-size: 13px;
+    font-weight: 520;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  & .plfield :is(input, textarea, select) {
+    font-weight: 400;
+  }
+  & .plform {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 15px;
+    align-items: start;
+  }
+  & .plform.slim {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  & .plform .full {
+    grid-column: 1/-1;
+  }
+  & .plcheck {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    color: var(--sub);
+    font-size: 13.5px;
+    gap: 8px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+  }
+  & .plcheck input[type='checkbox'] {
+    display: inline-block;
+    appearance: auto;
+    flex: none;
+    cursor: pointer;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--accent);
+  }
+  & .plcheck strong {
+    font-weight: 610;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  & .plsearch {
+    position: relative;
+    min-width: 190px;
+  }
+  & .plsearch > svg {
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    color: var(--muted);
+  }
+  & .plsearch input:not([type='checkbox']):not([type='file']) {
+    padding-left: 36px;
+    width: 100%;
+  }
+  & .filterrow .plsearch {
+    flex: 1;
+  }
+  & .plveil {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: rgba(13, 37, 70, 0.33);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: clamp(10px, 3cqi, 36px);
+  }
+  & .plmodal {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    width: min(100%, 640px);
+    max-height: 100%;
+    overflow: hidden;
+    border-radius: 19px;
+    padding: 0;
+    gap: 0;
+    box-shadow: 0 18px 60px #102b532b;
+    outline: none !important;
+  }
+  & .plmodal.wide {
+    width: min(100%, 827px);
+  }
+  & .plmodal > .plhead {
+    flex: none;
+    padding: 15px 20px 14px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+    flex-wrap: nowrap;
+  }
+  & .plmodal > .plhead h3 {
+    font-size: 18px;
+    min-width: 0;
+  }
+  & .plmodal > .plhead .plbtn {
+    flex: none;
+  }
+  & .plcontent {
+    gap: 15px;
+    overflow-y: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+    padding: 21px 24px 23px;
+  }
+  & .plcontent > * {
+    flex-shrink: 0;
+  }
+  & .plfoot {
+    flex: none;
+    justify-content: flex-end;
+    border-top: 1px solid var(--line);
+    padding: 15px 24px;
+    background: var(--table);
+  }
+  & .pldrop {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 23px;
+    gap: 7px;
+    border: 1.4px dashed var(--stroke);
+    background: var(--table);
+    color: var(--accent);
+    border-radius: 13px;
+  }
+  & .pldrop:hover {
+    border-color: var(--accent);
+    background: var(--light);
+  }
+  & .pldrop.slim {
+    padding: 13px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  & .plblock,
+  & .pldetails {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--table);
+    padding: 14px 16px;
+  }
+  & .plblock.active {
+    border-color: var(--stroke);
+    background: var(--light);
+  }
+  & .plblock .pltable {
+    max-height: 370px;
+  }
+  & .pldetails summary {
+    font-size: 13.5px;
+    font-weight: 570;
+    cursor: pointer;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  & .pldetails[open] > * + * {
+    margin-top: 12px;
+  }
+  & .plcode {
+    display: block;
+    margin: 0;
+    background: var(--table);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 15px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    max-height: 340px;
+    font:
+      13px/1.7 Consolas,
+      monospace;
+    color: var(--sub);
+  }
+  & .plphoto {
+    max-width: 100%;
+    height: auto;
+    max-height: 310px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    object-fit: contain;
+    align-self: flex-start;
+  }
+  & .pldownloads {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+  & .pldownloads button {
+    text-align: left;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  & .pldownloads button:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: var(--table);
+  }
+  & .pldownloads button > svg {
+    margin-left: auto;
+    color: var(--accent);
+  }
+  & .pldownloads small {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    color: var(--muted);
+  }
+  & .pldownloads .plstamp {
+    width: 40px;
+    height: 40px;
+  }
+  & .pldownloads button:is(:first-child, :nth-child(2)) .plstamp {
+    color: var(--green);
+    background: var(--mint);
+  }
+  & .plhidden {
+    display: none !important;
+  }
+  & .pltoast {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--paper);
+    background: var(--ink);
+    padding: 12px 18px;
+    border-radius: 11px;
+    z-index: 20;
+    box-shadow: 0 10px 24px #091f4025;
+    font-size: 13.5px;
+    max-width: 85%;
+    min-width: min(250px, 90%);
+    overflow-wrap: anywhere;
+  }
+  & .pltoast button {
+    color: inherit;
+    margin-left: auto;
+  }
+  & .plextra .pltabs button {
+    flex: 1;
+  }
+  & .plextra .pltable td {
+    white-space: normal;
+    font-size: 12.5px;
+    min-width: 64px;
+    padding: 8px 10px;
+  }
+  & .edittools {
+    gap: 8px;
+  }
+  & .editor .pltable {
+    max-height: 440px;
+  }
+}
+@container plscreen (min-width:1460px) {
+  .plx .plinner {
+    --sp: 22px;
+  }
+  .plx .plcard {
+    gap: 18px;
+  }
+  .plx .pltable :is(td, th) {
+    font-size: 14px;
+  }
+}
+@container plscreen (max-width:1155px) {
+  .plx .plinner {
+    --sp: 15px;
+  }
+  .plx .plnavin {
+    gap: 7px;
+    min-height: 67px;
+  }
+  .plx .plnav nav {
+    gap: 2px;
+  }
+  .plx .plnav nav button {
+    padding-inline: 10px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .plx .plbrand b {
+    font-size: 16px;
+  }
+  .plx .plbrand img {
+    width: 37px;
+    height: 37px;
+  }
+  .plx .endnav .plbtn:first-child {
+    padding-inline: 8px;
+  }
+  .plx .pltable :is(th, td) {
+    padding: 10px 11px;
+  }
+  .plx .plbanner {
+    padding: 17px 20px;
+    min-height: 92px;
+  }
+  .plx .plactions .plbtn {
+    padding: 8px 13px;
+    min-height: 39px;
+    font-size: 13px;
+  }
+  .plx .plcolumns {
+    grid-template-columns: minmax(0, 1.09fr) minmax(0, 1fr);
+  }
+}
+@container plscreen (max-width:1000px) {
+  .plx .plnav nav button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .plx .endnav .plbtn:first-child span {
+    display: none;
+  }
+  .plx .plbrand {
+    gap: 7px;
+  }
+  .plx .plbrand b {
+    font-size: 15px;
+  }
+  .plx .plnavin,
+  .plx .plinner {
+    padding-inline: 16px;
+  }
+  .plx .plinner {
+    --sp: 13px;
+  }
+  .plx .plcard {
+    padding: 14px;
+    gap: 11px;
+  }
+  .plx .plcolumns.editor {
+    grid-template-columns: minmax(0, 1.26fr) minmax(318px, 1fr);
+  }
+}
+@container plscreen (max-width:880px) {
+  .plx .plnavin {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 11px 9px;
+  }
+  .plx .plbrand img {
+    width: 34px;
+    height: 34px;
+  }
+  .plx .plbrand small {
+    font-size: 9px;
+  }
+  .plx .plnav nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  .plx .plnav nav button {
+    flex: 1 1 auto;
+    padding: 7px;
+    min-height: 34px;
+  }
+  .plx .endnav .plbtn:first-child span {
+    display: inline;
+  }
+  .plx .plcolumns,
+  .plx .plcolumns.editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plx .plcolumns.dashboard .platecard {
+    padding: 16px;
+  }
+  .plx .plplate {
+    width: min(100%, 620px);
+  }
+  .plx .dense .plplate {
+    width: 100%;
+  }
+  .plx .plsvg.compact > svg {
+    max-width: 625px;
+  }
+  .plx .plactions {
+    gap: 7px;
+  }
+  .plx .plactions .plbtn {
+    padding-inline: 11px;
+  }
+  .plx .plkpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .plx .lefttools .plmuted,
+  .plx .lefttools .plseparator {
+    display: none;
+  }
+  .plx .plbanner {
+    gap: 12px;
+    padding: 15px 16px;
+  }
+}
+@container plscreen (max-width:695px) {
+  .plx .plbrand b {
+    font-size: 14px;
+  }
+  .plx .plnavin,
+  .plx .plinner {
+    padding-inline: 12px;
+  }
+  .plx .plnav nav button {
+    font-size: 12px;
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .plx .plactions {
+    width: 100%;
+    gap: 8px;
+  }
+  .plx .plactions .plbtn {
+    flex: 1;
+  }
+  .plx .plhero {
+    gap: 6px;
+  }
+  .plx .plmeta {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .plx .plwave {
+    width: 77%;
+    left: 30%;
+  }
+  .plx .plrighttools {
+    gap: 0;
+  }
+  .plx .plform.slim {
+    grid-template-columns: 1fr 1fr;
+  }
+  .plx .pldownloads {
+    grid-template-columns: 1fr;
+  }
+  .plx .plfoot {
+    padding: 11px 15px;
+  }
+  .plx .plfoot small,
+  .plx .plfoot .plmuted {
+    display: none;
+  }
+  .plx .plcontent {
+    padding: 14px;
+  }
+  .plx .plmodal > .plhead {
+    padding: 10px 13px;
+  }
+  .plx .plmodal > .plhead h3 {
+    font-size: 16px;
+  }
+  .plx .plmetric {
+    padding: 10px;
+  }
+  .plx .plmetric strong {
+    font-size: 17px;
+  }
+  .plx .plcard h3 {
+    font-size: 16px;
+  }
+  .plx .pltabs button {
+    font-size: 12.5px;
+    padding: 6px 9px;
+  }
+}
+@container plscreen (max-width:535px) {
+  .plx .plnav nav button {
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 11.5px;
+    line-height: 1.3;
+    padding: 5px 2px;
+  }
+  .plx .endnav .plbtn:first-child span {
+    display: none;
+  }
+  .plx .plbtn {
+    font-size: 12.5px;
+    padding-inline: 9px;
+    gap: 5px;
+  }
+  .plx .plactions .plbtn {
+    font-size: 12px;
+    padding: 7px 5px;
+    gap: 4px;
+  }
+  .plx .plactions .plbtn > svg {
+    width: 15px;
+  }
+  .plx .plbanner {
+    padding: 13px;
+  }
+  .plx .plhero h2 {
+    font-size: 20px;
+  }
+  .plx .plbtn.icon {
+    min-height: 30px;
+    width: 30px;
+    padding: 3px;
+  }
+  .plx .plcolumns.dashboard .platecard {
+    padding: 12px;
+  }
+  .plx .pltable td,
+  .plx .pltable th {
+    font-size: 12px;
+  }
+  .plx .pltools {
+    gap: 5px;
+    margin-block: -5px;
+  }
+  .plx .pltools .plrow {
+    flex-wrap: nowrap;
+  }
+  .plx .pltools .righttools {
+    margin-left: auto;
+  }
+  .plx .lefttools .plselect select {
+    max-width: 71cqi;
+  }
+  .plx .plcard {
+    border-radius: 14px;
+    padding: 12px;
+  }
+  .plx .plform,
+  .plx .plform.slim {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plx .plcontent {
+    gap: 12px;
+  }
+  .plx .plfoot {
+    gap: 6px;
+    padding: 10px;
+  }
+  .plx .plfoot .plbtn {
+    font-size: 12px;
+  }
+  .plx .plfoot .plbtn svg {
+    display: none;
+  }
+  .plx .plblock,
+  .plx .pldetails {
+    padding: 11px;
+  }
+  .plx .pltoast {
+    width: max-content;
+  }
+  .plx .plnavin {
+    padding-block: 9px 7px;
+  }
+  .plx .plmodal .pltable td {
+    white-space: normal;
+    min-width: 65px;
+  }
+  .plx .plmodal .pltable th {
+    white-space: nowrap;
+  }
+  .plx .plcard.expanded .plsvg {
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+  .plx .plcard.expanded .plsvg svg {
+    min-width: 605px;
+  }
+}
+@container card (max-width:460px) {
+  .plx .plhead h3 {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .plx .plhead h3 > svg {
+    width: 16px;
+  }
+  .plx .plhead .plrow {
+    gap: 3px;
+  }
+  .plx .plhead .pltabs.small button {
+    padding: 4px 7px;
+    font-size: 12px;
+  }
+  .plx .pllegend {
+    font-size: 12px;
+    gap: 6px 11px;
+  }
+  .plx .plinspect {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .plx .plplate {
+    min-width: calc(var(--cols) * 24px + 22px);
+    gap: 4px;
+    padding-right: 4px;
+  }
+  .plx .dense .plplate {
+    min-width: calc(var(--cols) * 25px + 24px);
+  }
+  .plx .plwell {
+    font-size: clamp(8px, 2.42cqi, 11px);
+  }
+  .plx .fitnotes {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .plx .fitnotes strong {
+    font-size: 12.5px;
+  }
+}
+@container card (max-width:360px) {
+  .plx .plhead h3 small {
+    display: none;
+  }
+  .plx .platecard .plhead .plbtn.icon {
+    display: none;
+  }
+  .plx .plplate {
+    min-width: calc(var(--cols) * 22px + 22px);
+    gap: 3.5px;
+  }
+  .plx .plhead .pltabs.small button {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .plx .plform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plx * {
+    transition: none !important;
+  }
+}
+.plx {
+  & .plwell,
+  & .plkey i {
+    corner-shape: round;
+  }
+  & .plselected {
+    background: var(--light);
+    color: var(--sub);
+    padding: 10px 13px;
+    gap: 9px;
+    border-radius: 10px;
+    min-height: 40px;
+    border: 1px solid var(--stroke);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    flex-wrap: wrap;
+  }
+  & .plselected b {
+    color: var(--ink);
+    font-size: 14px;
+  }
+  & .plselected strong {
+    color: var(--accent);
+    margin-left: auto;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+  & .plselected:hover {
+    border-color: var(--accent);
+    background: var(--active);
+  }
+  & .plselected > svg {
+    color: var(--accent);
+  }
+  & .plwell[data-view='raw'] span,
+  & .plwell[data-view='signal'] span,
+  & .plwell[data-view='aux'] span {
+    font-size: clamp(8px, 1.95cqi, 13px);
+  }
+  & .dense .plwell[data-view]:not([data-view='roles']) span {
+    font-size: clamp(7px, 1.12cqi, 10px);
+  }
+  & .plinspect .plbtn {
+    margin-left: 0;
+  }
+  & .pltable .plcell {
+    white-space: nowrap;
+  }
+}
+@container card (max-width:425px) {
+  .plx .plselected {
+    font-size: 12px;
+    gap: 4px;
+    padding: 8px;
+  }
+  .plx .plselected strong {
+    font-size: 14px;
+  }
+  .plx .plselected > svg {
+    display: none;
+  }
+}
+
+.plx :is(.plwell, .plkey i).baseline {
+  --wellFill: var(--lav);
+  --wellBorder: #b9a2fd;
+  --wellInk: var(--violet);
+}
+.plx :is(.plwell, .plkey i).maximum {
+  --wellFill: var(--mint);
+  --wellBorder: #76d4bd;
+  --wellInk: var(--green);
+}
+.plx .method.radical .plstamp,
+.plx .method.release .plstamp {
+  background: var(--mint);
+  color: var(--green);
+}
+
+.plx .plkit {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  background: var(--table);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plx .plrule {
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 10px 13px;
+  font-size: 13px;
+}
+.plx .plrule details {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  margin: 4px 0 0;
+}
+.plx .plrule summary {
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--accent);
+  width: fit-content;
+  padding: 0;
+}
+.plx .plrule .plsnippet {
+  max-width: none;
+  margin: 6px 0;
+}
+.plx .plkit h4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.plx progress {
+  height: 7px;
+  border: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+
+.plx .pldiffboard > summary svg {
+  vertical-align: -2px;
+  color: var(--accent);
+  margin: 0 3px;
+}
+.plx .pldiffboard .plplatewrap {
+  container: plpreview / inline-size;
+  min-width: 0;
+  margin-top: 5px;
+}
+.plx .pldiffboard .plplate {
+  width: min(100%, calc(var(--cols) * 42px + 20px));
+  --gap: clamp(3px, 1.2cqi, 6px);
+  color: var(--sub);
+  font-size: 12px;
+}
+.plx .pldiffboard .plwell {
+  display: flex;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 0;
+  font-size: clamp(9px, 2.25cqi, 12px);
+}
+.plx .pldiffboard .plwell.muted {
+  opacity: 0.42;
+  cursor: default;
+  font-weight: 400;
+  pointer-events: none;
+}
+.plx .pldiffboard .pllegend {
+  justify-content: center;
+  margin-bottom: 8px;
+}
+.plx .pltrial {
+  border-radius: 11px;
+  border: 1px solid var(--stroke);
+  padding: 10px 13px;
+  background: var(--light);
+  font-size: 13px;
+}
+.plx .pltrial b {
+  color: var(--accent);
+}
+
+.plx .pldiffboard > summary svg {
+  display: inline-block;
+}
+.plx .pldiffboard .plwell.changed:after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  right: 0;
+  top: -2px;
+}
+
+.plx .plcell[aria-pressed='true'] {
+  background: var(--active);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.plx .pltargets .pltargetrows {
+  max-height: 200px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2px 12px;
+  margin-top: 6px;
+}
+.plx .pltargets .pltargetrows > .plrow {
+  padding: 6px 0;
+  gap: 6px;
+}
+.plx .pltargets .pltargetrows > .plrow + .plrow {
+  border-top: 1px solid var(--line);
+}
+.plx .pltargets .plbtn[aria-pressed='true'] {
+  background: var(--active);
+}
+.plx .pltargets .plcheck {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.plx .pltargets .plstack {
+  margin-top: 12px;
+}
+
+.plx .plimagebox {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 9px;
+  outline: 1px solid var(--stroke);
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+  background: #fff;
+}
+.plx .plimagebox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 350px;
+  pointer-events: none;
+}
+.plx .plimagebox .plcrop {
+  position: absolute;
+  display: block;
+  outline: 2px solid #fff;
+  box-shadow:
+    0 0 0 100vmax #05172f66,
+    inset 0 0 0 2px #166cea;
+  background: #135fda18;
+  pointer-events: none;
+}
+.plx .plphotoedit {
+  align-items: stretch;
+  gap: 11px;
+}
+.plx .plphotoedit > .plform {
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
