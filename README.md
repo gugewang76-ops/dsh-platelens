@@ -2,11 +2,15 @@
 
 在 DeepSeek Harness 的工作台里打开酶标仪 Excel，核对孔位和试剂盒依据，查看标准曲线、逐孔计算和异常原因，再导出工作簿、图和报告。可用模拟数据直接试用。
 
-[下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
+[下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [完整离线包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-0.1.0-Offline-Kit.zip) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
 
 ![BCA 标曲、整板布置、异常孔标记与当前样本反算](docs/images/workbench.png)
 
 ## 如何使用
+
+### 使用「插件市场」
+
+在「插件市场」搜索 `酶标仪` 或 `PlateLens`。若找不到，打开「插件 → 已安装 → 插件市场」卡片，展开「查看插件市场版本与设置 → 高级 → 插件目录 → 添加目录」，粘贴下方作者索引。回到「插件市场」选择「全部来源」，找到 `gugewang76-ops` 的 `dsh-platelens`，点击「安装 → 确认安装」。[查看操作截图](docs/INSTALL.md)。
 
 ### 通过 DSH 的「发现」安装
 
@@ -22,7 +26,9 @@ https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
 
 ### 下载预构建插件包
 
-如果当前配置没有「发现」，可[下载插件包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/dsh-platelens-0.1.0.tgz)和[校验文件](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/SHA256SUMS)。在下载目录中运行以下命令。示例使用桌面配置，其他配置请替换 `desktop`。
+如果当前配置没有「发现」，可[下载插件包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/dsh-platelens-0.1.0.tgz)和[校验文件](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/SHA256SUMS)。Windows DSH 0.3.0-rc.5 可在「插件 → 添加插件」直接粘贴下载的 `.tgz` 文件完整路径，安装后点「立即启用」。无需解压该文件。
+
+也可以在下载目录中运行以下命令。示例使用桌面配置，其他配置请替换 `desktop`。
 
 ```sh
 dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
@@ -31,6 +37,8 @@ dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
 重载该配置即可看到插件。卸载前先导出正在使用的项目，再到插件页移除，或运行 `dsh plugin --profile desktop remove dsh-platelens`。安装包已包含界面和计算模块，无需自行构建。
 
 ### 直接离线使用
+
+需要操作图解、练习表和示范报告时，下载[完整离线包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-0.1.0-Offline-Kit.zip)和[校验值](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-0.1.0-Offline-Kit.zip.sha256)。完整解压 ZIP 后打开 `快速开始.html`。可以直接打开离线助手，也可以点击「复制插件路径」，粘贴到 Windows DSH「插件 → 添加插件」安装。
 
 [下载 PlateLens.html](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens.html) 保存到本机，再用新版 Chromium 浏览器打开。文件内含界面、表格和 PDF 解析、绘图与计算模块。离线版可以使用规则指令和说明书文字提取。调用已配置模型、对话工具和配套技能需要 DSH。
 
@@ -57,6 +65,8 @@ dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
 **保存和复核**　当前项目仅在本次会话内保留。关闭、重载或升级前请保存项目 JSON，并另存原始文件。项目、工作簿及图片可能含敏感标识。示例数据均为模拟。适用于已有常规、低风险、非临床科研读数的整理和分析，未对特定仪器、试剂盒或临床用途做验证。
 
 ## 构建
+
+复测 DSH、插件市场或离线包请看[分发与安装测试](docs/DISTRIBUTION.md)。
 
 建议使用 Node.js 24、npm 和 Chromium。若要复现发布包，请检出 `v0.1.0` 标签，在仓库根目录执行以下命令。
 

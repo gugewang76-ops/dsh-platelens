@@ -111,6 +111,11 @@ try {
     .waitFor({ timeout: 5400 })
     .catch(() => {})
   await pg.keyboard.press('Escape')
+  if (process.env.PL_TEST_INSTALL) {
+    phase = 'install'
+    const { checkInstallation } = await import('./windows-entry.mjs')
+    await checkInstallation(pg, process.env.PL_TEST_INSTALL)
+  }
   phase = 'plugin'
   const open = pg.getByText(/^(酶标仪数据分析助手|PlateLens)$/).first()
   await open.waitFor()

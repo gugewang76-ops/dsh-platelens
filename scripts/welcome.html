@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' file: data:; script-src 'unsafe-inline'; style-src 'self' file: 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"
+    />
+    <title>快速开始 · 酶标仪数据分析助手</title>
+    <link rel="icon" href="docs/images/icon.png" />
+    <link rel="stylesheet" href="docs/guide.css" />
+  </head>
+  <body>
+    <header>
+      <div class="frame strip">
+        <a class="lockup" href="快速开始.html"
+          ><img src="docs/images/icon.png" width="42" height="42" alt="" /><span
+            >酶标仪数据分析助手<small>PLATELENS</small></span
+          ></a
+        >
+        <nav aria-label="快速链接">
+          <a href="docs/INSTALL.html">安装图解</a><a href="docs/GUIDE.html">操作手册</a
+          ><a href="docs/METHODS.html">计算方法</a><a href="docs/PRIVACY.html">数据与隐私</a>
+        </nav>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="opening">
+        <div class="hero-text">
+          <div class="edition">
+            <span class="statusdot"></span>离线使用包 <span class="sep">/</span> 0.1.0
+          </div>
+          <h1>从孔板读数到<br />可追溯的分析结果</h1>
+          <p>导入 Excel，核对布板和复孔，在同一页查看曲线与结果。可先用模拟数据练习。</p>
+          <div class="buttons">
+            <a class="button primary" href="发布/PlateLens.html"
+              >打开离线助手 <span aria-hidden="true">↗</span></a
+            ><a class="button" href="#dsh">安装到 DSH</a>
+          </div>
+          <small>本地分析无需登录。关闭页面前请保存项目 JSON。</small>
+        </div>
+        <div class="visual">
+          <a href="docs/images/workbench.png" aria-label="放大工作台示意图"
+            ><img class="panel" src="docs/images/workbench.png" alt="BCA 模拟项目的孔位图与标曲"
+          /></a>
+        </div>
+      </section>
+      <section class="sec" aria-labelledby="preview">
+        <div class="heading">
+          <h2 id="preview">先看三份模拟结果</h2>
+          <a href="发布/PlateLens-Examples-0.1.0.zip" download>下载全部 12 份练习和 6 种空表 ↓</a>
+        </div>
+        <div class="cards">
+          <article class="case">
+            <div class="teaser">
+              <span class="tag">BCA</span>
+              <h3>蛋白定量</h3>
+            </div>
+            <p>对照 S01 的 5 倍稀释换算，再看 S11 的复孔差异和 S24 的范围提示。</p>
+            <div class="case-links">
+              <a href="示例结果/bca.pdf" aria-label="查看 BCA PDF 报告">查看 PDF ↗</a
+              ><a href="示例结果/bca.xlsx" download aria-label="下载 BCA Excel 结果">Excel 结果 ↓</a>
+            </div>
+          </article>
+          <article class="case">
+            <div class="teaser">
+              <span class="tag">ELISA</span>
+              <h3>标准曲线</h3>
+            </div>
+            <p>从实测点回算样本，核对 S01 两个稀释倍数的结果、定量上下限和质控品。</p>
+            <div class="case-links">
+              <a href="示例结果/elisa.pdf" aria-label="查看 ELISA PDF 报告">查看 PDF ↗</a
+              ><a href="示例结果/elisa.xlsx" download aria-label="下载 ELISA Excel 结果">Excel 结果 ↓</a>
+            </div>
+          </article>
+          <article class="case">
+            <div class="teaser">
+              <span class="tag">CCK-8</span>
+              <h3>活力与抑制率</h3>
+            </div>
+            <p>区分相对 IC₅₀ 和对照 50% 交点，再比较不同时间和独立实验。</p>
+            <div class="case-links">
+              <a href="示例结果/cck.pdf" aria-label="查看 CCK-8 PDF 报告">查看 PDF ↗</a
+              ><a href="示例结果/cck.xlsx" download aria-label="下载 CCK-8 Excel 结果">Excel 结果 ↓</a>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="install sec" id="dsh" aria-labelledby="idsh">
+        <div class="heading">
+          <h2 id="idsh">在 DSH 里使用</h2>
+          <a href="docs/INSTALL.html">查看分步图解 →</a>
+        </div>
+        <h3>安装本包里的插件</h3>
+        <p>
+          在 DSH 打开「插件 → 添加插件」，粘贴下方文件路径，点「安装 →
+          立即启用」。之后从左栏打开「酶标仪数据分析助手」。
+        </p>
+        <div id="local-file" hidden>
+          <div class="copyrow">
+            <input aria-label="本地插件包完整路径" id="pluginfile" spellcheck="false" readonly />
+            <button type="button" class="button primary" data-copy="pluginfile">复制插件路径</button>
+          </div>
+          <small>此路径仅对当前电脑有效。无需解压 .tgz 文件，移动本使用包后请重新打开本页。</small>
+        </div>
+        <p id="file-help">
+          完整解压使用包后，复制「发布」目录中 dsh-platelens-0.1.0.tgz 的完整路径。请保留 .tgz 扩展名。
+        </p>
+        <h3>从插件市场在线安装</h3>
+        <p>
+          搜索「酶标仪」或「PlateLens」。若未找到，在「插件 → 已安装」打开「插件市场」的设置，进入「高级 →
+          插件目录 → 添加目录」，粘贴作者索引，再搜索安装。也可在 DSH「插件 → 发现」添加同一地址。
+        </p>
+        <div class="copyrow">
+          <input
+            aria-label="作者索引地址"
+            id="source"
+            spellcheck="false"
+            readonly
+            value="https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json"
+          /><button type="button" class="button" data-copy="source">复制索引</button>
+        </div>
+        <details>
+          <summary>使用命令行和检查文件校验值</summary>
+          <p>
+            在本包的「发布」目录中运行以下命令。桌面配置默认为此处的示例，其他环境请将 desktop
+            改为实际配置名。
+          </p>
+          <div class="copyrow">
+            <input
+              aria-label="本地安装命令"
+              id="command"
+              spellcheck="false"
+              readonly
+              value="dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz"
+            /><button type="button" class="button" data-copy="command">复制命令</button>
+          </div>
+          <a href="发布/SHA256SUMS">查看原始 SHA-256 校验清单 →</a>
+        </details>
+        <div id="copied" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="frame">
+      <div>仅供常规非临床科研数据分析。请保留原始文件。</div>
+      <a href="docs/VERIFICATION.html">验证记录</a
+      ><a
+        href="https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0"
+        rel="noopener"
+        target="_blank"
+        >在线发布页 ↗</a
+      >
+    </footer>
+    <script>
+      function localPackagePath() {
+        if (location.protocol !== 'file:' || location.hostname) return ''
+        const u = new URL('./发布/dsh-platelens-0.1.0.tgz', location.href)
+        const value = decodeURIComponent(u.pathname)
+        if (/[\u0000-\u001f]/.test(value)) return ''
+        return /^\/[A-Za-z]:\//.test(value) ? value.slice(1).replaceAll('/', '\\') : value
+      }
+      try {
+        const path = localPackagePath()
+        if (path) {
+          document.getElementById('pluginfile').value = path
+          document.getElementById('local-file').hidden = false
+          document.getElementById('file-help').hidden = true
+        }
+      } catch {
+        /* Keep manual instructions visible if the browser cannot provide a path. */
+      }
+      const message = document.getElementById('copied')
+      for (const button of document.querySelectorAll('[data-copy]')) {
+        const label = button.textContent
+        let reset
+        button.addEventListener('click', async () => {
+          const input = document.getElementById(button.dataset.copy)
+          input.focus()
+          input.select()
+          let done = false
+          try {
+            await navigator.clipboard.writeText(input.value)
+            done = true
+          } catch {
+            try {
+              done = document.execCommand('copy')
+            } catch {}
+          }
+          message.textContent = done ? '已复制到剪贴板' : '已选中，可用 Ctrl+C 或 ⌘+C 复制'
+          clearTimeout(reset)
+          button.textContent = done ? '已复制 ✓' : '请手动复制'
+          reset = setTimeout(() => {
+            button.textContent = label
+          }, 2200)
+          if (done) button.focus()
+        })
+      }
+    </script>
+  </body>
+</html>

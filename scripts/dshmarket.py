@@ -1,4 +1,9 @@
-"""Wrap a verified PlateLens release in dshmarket's offline catalog format."""
+"""Build a private QA fixture for dshmarket catalog-import tests.
+
+Windows dshmarket 1.88.8 and 1.89.1 accept the catalog but reject its
+local file installation target. This fixture is not a release asset.
+For offline installation, use the original .tgz in DSH Add Plugin.
+"""
 from datetime import datetime, timezone
 from hashlib import sha256
 from io import BytesIO
@@ -65,7 +70,9 @@ def assemble():
         for member in test.getmembers():
             assert member.isfile()
             assert test.extractfile(member).read() == entries[member.name]
-    target = source / f"PlateLens-dshmarket-offline-{number}.tgz"
+    folder = source / "qa" / "dshmarket"
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"PlateLens-dshmarket-offline-{number}.tgz"
     target.write_bytes(data)
     target.with_suffix(".tgz.sha256").write_text(f"{digest(data)}  {target.name}\n", encoding="ascii")
     print(target.name, len(data), digest(data))

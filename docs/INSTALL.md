@@ -1,8 +1,23 @@
 # PlateLens 安装图解
 
-本文使用 Windows 版 DeepSeek Harness 0.3.0-rc.5 的独立测试配置。截图所示来源是 **PlateLens 作者索引**。不同索引的内容和更新时间分别管理。
+选择下面任意一个入口即可。图解使用 Windows 版 DeepSeek Harness 0.3.0-rc.5 的独立测试配置。截图中的 **作者索引** 由插件作者维护。社区公开目录的内容由该社区管理，[查看收录进度](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27270)。
 
-## 在 DSH 中搜索
+## 已有「插件市场」页签
+
+1. 先在「插件 → 插件市场」搜索 `酶标仪` 或 `PlateLens`。如果已有来自 `gugewang76-ops` 的 `dsh-platelens`，直接进入第 3 步。
+2. 搜不到时，切到「插件 → 已安装」，打开「插件市场」卡片。在插件详情下方展开「查看插件市场版本与设置」和「高级」，找到「插件目录 → 添加目录」。粘贴以下地址，点击「添加」。第一次添加会显示读取到 1 个插件。
+
+```text
+https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
+```
+
+![在插件市场的高级设置里粘贴作者目录地址](images/catalog-directory.png)
+
+3. 回到「插件市场」，选择「全部来源」或该作者目录。输入 `酶标仪`，核对包名、作者与版本，点击「安装 → 确认安装」。显示「已安装」后从左侧栏打开。若宿主提示刷新，先保存工作。
+
+![在 dshmarket 中以中文查到 dsh-platelens，标签显示作者索引](images/catalog-results.png)
+
+## 使用 DSH 自带的「发现」
 
 1. 打开 DSH 的「插件」。如果没有「发现」，在「实验性插件」中启用「自定义插件索引」。
 2. 进入「发现」，选择「添加索引源」。粘贴下面这行，点击「添加」。
@@ -15,7 +30,7 @@ https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
 
 ![输入酶标仪后出现的 PlateLens 条目](images/market-search.png)
 
-## 安装并启用
+### 在「发现」中安装并启用
 
 展开条目核对发布者 `gugewang76-ops`、包名 `dsh-platelens` 和版本 `0.1.0`。选择「安装」，在确认窗口复核仓库和版本。0.1.0 的固定提交为 [9f3a57b](https://github.com/gugewang76-ops/dsh-platelens/commit/9f3a57ba12511bde221f3fc200061f962d39c908)。
 
@@ -55,7 +70,15 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-platelens-0.1.0.tgz
 ead0256060f526b0a16e8731e270558ee9000094df7ff7cd6f21d564f00096f2
 ```
 
-核对一致后安装到实际使用的 DSH 配置。示例中的 `desktop` 代表桌面配置。命令行安装需能调用 DSH 和其包管理工具。Windows 和 Linux 都已使用隔离配置验证相对路径安装。
+### 直接在界面中安装本地文件
+
+核对后打开 **插件 → 添加插件**，粘贴 `dsh-platelens-0.1.0.tgz` 文件的完整路径，保留扩展名。Windows 可先在文件管理器中复制文件地址，粘贴后检查首尾是否带有多余的引号。点击「安装」，确认名称和版本后点「立即启用」。从左栏打开即可。此操作已经在 Windows DSH 0.3.0-rc.5 使用含中文和空格的路径验证。
+
+`.tgz` 是单个 DSH 插件包。「插件市场 → 导入离线包」用于包含目录清单的市场专用压缩包，格式不同。若下载了完整使用包 ZIP，先解压 ZIP，再选择其中「发布」文件夹内的 `.tgz`。
+
+### 也可以使用命令行
+
+选择实际使用的 DSH 配置。示例中的 `desktop` 代表桌面配置。命令行安装需能调用 DSH 和其包管理工具。Windows 和 Linux 都已使用隔离配置验证相对路径安装。
 
 ```sh
 dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
