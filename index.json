@@ -26,8 +26,8 @@
         "en": "PlateLens · Plate reader data analysis"
       },
       "description": {
-        "zh": "导入酶标仪 Excel，核对布板与试剂盒说明，计算 BCA、ELISA、CCK-8 等 12 类结果，导出工作簿和图表。",
-        "en": "Analyze plate-reader files locally. Review layouts and kit instructions, fit curves and export plots and spreadsheets for BCA, ELISA, CCK-8 and other assays."
+        "zh": "酶标仪数据分析助手。导入 Excel 微孔板读数，核对布板与说明书。支持 BCA 蛋白定量、ELISA 标准曲线、CCK-8 存活率、抑制率与 IC50 等 12 类分析，可导出图表和报告。",
+        "en": "PlateLens for microplate reader data. Review plate layouts, replicates and kit notes. Analyze BCA, ELISA, CCK-8 (CCK8), Bradford, MTT, LDH and other assays. Export calibration and IC50 plots, spreadsheets and reports."
       },
       "metadata": {
         "category": "tools",
