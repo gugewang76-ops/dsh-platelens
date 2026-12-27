@@ -16,6 +16,13 @@
 | 模型接口 | 回环地址中的合成模型响应测试文字、多轮澄清、图像重新编码、发送确认、提议预览、应用与撤销。独立离线页面在阻止外部连接时运行 |
 | 发现 | 由 DSH 的索引解析器检查作者索引格式、安装目标和关键词，在隔离配置中测试添加索引和中英文检索。社区市场的收录状态由该社区管理 |
 
+## 发布后的复查
+
+- 匿名下载 5 个发布附件、索引、图标和 6 张市场截图并校验。通过 DSH 公开作者索引实测 14 个中英文检索词，包含完整中文名和 IC50。
+- 在 Windows 临时 Web 配置从「发现」选择「安装」和「立即启用」。安装后的客户端与预先验证的客户端逐字节一致。实际打开模拟项目、检查 24 个单孔散点、导出 SVG 并卸载。见[安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md)。
+- 通过公开 Release 直链和本地 tgz 均可安装。Windows 与 Linux 都在关闭联网安装、带中文与空格的目录中测试了相对路径。Linux 测试网络访问 GitHub 偶有超时，CDN 可读取索引，在这种环境下建议下载后本地安装。
+- 恢复发布文件请先检出 `v0.1.0` 标签。主分支还包含补充的安装图解与发布后的测试脚本，页面中的版本号指插件版本。
+
 ## 重现
 
 基础流程使用 Node.js 24、npm 11。测试环境包含 Google Chrome 143 和 Python 3.11。将 `CHROME` 指向兼容 Chromium 的可执行文件。全部命令在克隆后的仓库根目录执行，推荐使用独立测试目录。
@@ -51,7 +58,7 @@ bash scripts/host.sh
 PL_MARKET=staged bash scripts/discovery.sh
 ```
 
-`scripts/discovery.sh` 默认验证本地模拟源。发布后设置 `PL_MARKET=public` 和固定的 `PL_COMMIT` 可复查公开作者索引，需要访问 GitHub 和联网安装的环境。`scripts/windows.mjs` 是 Windows 临时配置的测试入口，要求独立的测试主目录和浏览器路径。日常安装请使用[首页说明](../README.md)。
+`scripts/discovery.sh` 默认验证本地模拟源。发布后设置 `PL_MARKET=public` 和固定的 `PL_COMMIT` 可复查公开作者索引，需要访问 GitHub 和联网安装的环境。还可以加上 `PL_SOURCE=cdn` 检查同源的 CDN 索引。`scripts/windows.mjs` 是 Windows 临时配置的测试入口，要求独立的测试主目录和浏览器路径。日常安装请使用[首页说明](../README.md)。
 
 ### 可追溯性
 

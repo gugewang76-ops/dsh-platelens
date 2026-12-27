@@ -16,6 +16,8 @@ const prod = PL_MARKET === 'public'
 let indexUrl = 'https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json',
   server
 if (prod) {
+  if (process.env.PL_SOURCE === 'cdn')
+    indexUrl = 'https://cdn.jsdelivr.net/gh/gugewang76-ops/dsh-platelens@main/index.json'
   const list = await (await fetch(indexUrl, { signal: AbortSignal.timeout(15000) })).json()
   assert.equal(list.plugins.length, 1)
   const plugin = list.plugins[0]
@@ -103,13 +105,20 @@ try {
   await snap('search')
   if (prod) {
     await text('酶标仪数据分析助手 · PlateLens').click()
-    await btn('安装').waitFor()
+    await text('安装').waitFor()
     await snap('details')
-    await btn('安装').click()
-    const approval = pg.getByRole('dialog')
+    await text('安装').click()
+    const approval = pg.getByRole('dialog').first()
     await approval.waitFor()
-    await approval.getByRole('button', { name: '安装', exact: true }).click()
-    await text('酶标仪数据分析助手').waitFor({ timeout: 120000 })
+    await snap('approval')
+    await approval.getByText('安装', { exact: true }).last().click()
+    const activate = text('立即启用')
+    const installError = text('插件安装失败')
+    await activate.or(installError).first().waitFor({ timeout: 115000 })
+    if (await installError.isVisible()) throw Error('DSH package installation failed')
+    await snap('downloaded')
+    await text('立即启用').click()
+    await text('酶标仪数据分析助手').waitFor({ timeout: 55000 })
     await snap('installed')
     await text('酶标仪数据分析助手').click()
     await pg.locator('.plwell').nth(95).waitFor()

@@ -13,7 +13,7 @@ if (($#==0)); then
     mkdir "$run/h" "$run/t" "$run/work"
     exec env -i HOME="$run/h" DSH_HOME="$run/h/.dsh" TMPDIR="$run/t" \
       PATH="$modules/node-linux-x64/bin:$modules/.bin:/usr/local/bin:/usr/bin:/bin" \
-      PL_MARKET="${PL_MARKET:-staged}" PL_COMMIT="${PL_COMMIT:-}" PL_DIR="$run" PL_QA="$base/qa" MODULES="$modules" \
+      PL_SOURCE="${PL_SOURCE:-raw}" PL_MARKET="${PL_MARKET:-staged}" PL_COMMIT="${PL_COMMIT:-}" PL_DIR="$run" PL_QA="$base/qa" MODULES="$modules" \
       LANG=C.UTF-8 CI=true DSH_TELEMETRY_DISABLED=1 NO_COLOR=1 \
       DEEPSEEK_BASE_URL=http://127.0.0.1:1/anthropic \
       npm_config_offline=true npm_config_update_notifier=false npm_config_audit=false \

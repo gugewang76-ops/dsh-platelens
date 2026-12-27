@@ -2,7 +2,7 @@
 
 在 DeepSeek Harness 的工作台里打开酶标仪 Excel，核对孔位和试剂盒依据，查看标准曲线、逐孔计算和异常原因，再导出工作簿、图和报告。可用模拟数据直接试用。
 
-[下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
+[下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
 
 ![BCA 标曲、整板布置、异常孔标记与当前样本反算](docs/images/workbench.png)
 
@@ -12,13 +12,13 @@
 
 1. 在 DSH 的插件页启用「实验性插件」中的「自定义插件索引」功能。已经启用时直接进入「发现」。
 2. 选择「添加索引源」，粘贴下面的作者索引地址。添加后搜索 `酶标仪`、`PlateLens`、`BCA`、`ELISA`、`CCK-8` 或 `IC50`。
-3. 打开「酶标仪数据分析助手 · PlateLens」，确认来源 `gugewang76-ops/dsh-platelens` 并安装。若宿主提示重新加载，请先保存其他工作。从左栏打开插件。
+3. 打开「酶标仪数据分析助手 · PlateLens」，确认来源 `gugewang76-ops/dsh-platelens` 并安装。完成后点击「立即启用」。若宿主提示重新加载，请先保存其他工作。从左栏打开插件。
 
 ```text
 https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
 ```
 
-作者索引直接指向固定的 Git 提交，需要能访问 GitHub。不同 DSH 配置的索引独立，使用其他社区源时，可检索的内容取决于该源的收录和更新时间。参见 [DSH 插件市场指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)。
+作者索引直接指向固定的 Git 提交，需要能访问 GitHub。读取索引超时时可用[备用索引](https://cdn.jsdelivr.net/gh/gugewang76-ops/dsh-platelens@main/index.json)。若仍无法下载，请使用下方安装包。不同 DSH 配置的索引独立，使用其他社区源时，可检索的内容取决于该源的收录和更新时间。参见 [DSH 插件市场指南](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/plugin-market.zh.md)。
 
 ### 下载预构建插件包
 
@@ -58,7 +58,7 @@ dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
 
 ## 构建
 
-建议使用 Node.js 24、npm 和 Chromium。克隆仓库后在根目录执行以下命令。
+建议使用 Node.js 24、npm 和 Chromium。若要复现发布包，请检出 `v0.1.0` 标签，在仓库根目录执行以下命令。
 
 ```sh
 npm ci --ignore-scripts
