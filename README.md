@@ -2,15 +2,19 @@
 
 在 DeepSeek Harness 的工作台里打开酶标仪 Excel，核对孔位和试剂盒依据，查看标准曲线、逐孔计算和异常原因，再导出工作簿、图和报告。可用模拟数据直接试用。
 
-[下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [完整离线包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-0.1.0-Offline-Kit.zip) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
+[DSH 插件市场](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-platelens/) · [下载 v0.1.0](https://github.com/gugewang76-ops/dsh-platelens/releases/tag/v0.1.0) · [完整离线包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-0.1.0-Offline-Kit.zip) · [12 份练习和 6 份空表](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [安装图解](https://github.com/gugewang76-ops/dsh-platelens/blob/main/docs/INSTALL.md) · [详细操作](docs/GUIDE.md) · [公式与限制](METHODS.md) · [数据与隐私](PRIVACY.md) · [验证记录](docs/VERIFICATION.md)
 
 ![BCA 标曲、整板布置、异常孔标记与当前样本反算](docs/images/workbench.png)
 
 ## 如何使用
 
-### 使用「插件市场」
+### 在「插件市场」安装
 
-在「插件市场」搜索 `酶标仪` 或 `PlateLens`。若找不到，打开「插件 → 已安装 → 插件市场」卡片，展开「查看插件市场版本与设置 → 高级 → 插件目录 → 添加目录」，粘贴下方作者索引。回到「插件市场」选择「全部来源」，找到 `gugewang76-ops` 的 `dsh-platelens`，点击「安装 → 确认安装」。[查看操作截图](docs/INSTALL.md)。
+1. 在 DSH 打开「插件 → 插件市场」，搜索 **酶标仪** 或 **PlateLens**。已进入[社区公共目录](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-platelens/)，无需添加作者索引。
+2. 选择 `gugewang76-ops` 的 `dsh-platelens`，点击「安装 → 确认安装」。公共目录从 GitHub Release 下载 0.1.0 预构建包。
+3. 从左栏打开「酶标仪数据分析助手」。如果提示刷新，先保存工作。第一次打开会显示 BCA 模拟项目，选择 S01 可核对 2.5 mg/mL。
+
+[查看安装截图和常见问题](docs/INSTALL.md)。已有插件市场的用户完成以上操作即可。下面是其他入口。
 
 ### 通过 DSH 的「发现」安装
 
@@ -26,7 +30,7 @@ https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
 
 ### 下载预构建插件包
 
-如果当前配置没有「发现」，可[下载插件包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/dsh-platelens-0.1.0.tgz)和[校验文件](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/SHA256SUMS)。Windows DSH 0.3.0-rc.5 可在「插件 → 添加插件」直接粘贴下载的 `.tgz` 文件完整路径，安装后点「立即启用」。无需解压该文件。
+需要本地安装时，可[下载插件包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/dsh-platelens-0.1.0.tgz)和[校验文件](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/SHA256SUMS)。Windows DSH 0.3.0-rc.5 可在「插件 → 添加插件」直接粘贴下载的 `.tgz` 文件完整路径，安装后点「立即启用」。无需解压该文件。
 
 也可以在下载目录中运行以下命令。示例使用桌面配置，其他配置请替换 `desktop`。
 
@@ -81,4 +85,4 @@ npm run packaging
 
 PlateLens is a Chinese-language plate reader analysis workspace for DeepSeek Harness. Load plate matrices or long tables, verify sample assignments, review calibration and response curves, and export spreadsheets, plots and printable reports. The optional DSH assistant shows the request before submission and the proposed changes before applying them. The standalone HTML works locally without a model.
 
-Download the prebuilt `.tgz` from [Releases](https://github.com/gugewang76-ops/dsh-platelens/releases), run the command above for your active profile, then open PlateLens from the sidebar. Save the project JSON before closing the panel. All examples are synthetic. For routine non-clinical data review only.
+Search for **PlateLens** in the DSH plugin marketplace and select `gugewang76-ops/dsh-platelens`. For a manual install, download the prebuilt `.tgz` from [Releases](https://github.com/gugewang76-ops/dsh-platelens/releases), run the command above for your active profile, then open PlateLens from the sidebar. Save the project JSON before closing the panel. All examples are synthetic. For routine non-clinical data review only.

@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | DSH「发现」 | `index.json` | 由 DSH 解析为固定提交，输入中文名称可安装 |
 | dshmarket 自定义目录 | 同一份 `index.json` | 能添加目录，能搜到包，选择安装后能从左侧栏打开 |
-| dshmarket 公开目录 | 由社区更新的 `plugins.json` | 仅启用公开目录时可检索且能安装。在审核同步结束前不能据作者目录的成功推断本项已通过 |
+| dshmarket 公开目录 | 由社区更新的 `plugins.json` | 已实测只用公共目录检索、下载及打开。安装来源为发布页的预构建包，锁文件中的 SHA-512 与发布包一致 |
 | DSH「添加插件」 | 原样保留的 `dsh-platelens-0.1.0.tgz` | 本地完整文件路径可安装、启用并打开，包含空格和中文时仍可用 |
 | 单文件页面 | `PlateLens.html` | 禁用联网后能打开工作台，DSH 模型功能不可用 |
 
@@ -21,9 +21,12 @@
 1. 采用 Windows 完整长路径，保持 DSH、包管理器与浏览器一致。若临时目录使用了 8.3 短名，可通过 PowerShell `(Get-Item -LiteralPath $env:TEMP).FullName` 获取长路径。曾在临时配置中遇到 pnpm 将长短两种拼法识别成不同的虚拟存储目录。
 2. 目录名以 `isolated-` 加 8 位小写十六进制字符结尾。设置隔离的 `HOME`、`USERPROFILE`、`APPDATA`、`LOCALAPPDATA`、`PNPM_HOME` 和 npm 缓存。`DSH_HOME` 取测试主目录下的 `dsh`。测试配置 `plate-sandbox` 使用 DSH 基础和 Web 层，测试账号使用虚拟数据，禁用遥测。
 3. `PL_DSH_EXE`、`PL_DSH_ENTRY` 分别指向 DSH 运行时和内置 CLI。`PL_PLAYWRIGHT`、`PL_CHROMIUM` 分别指向 Playwright Core 与无头 Chromium。验证使用 Windows DSH 0.3.0-rc.5、Chromium 156。
-4. `PL_TEST_INSTALL=catalog` 需要在临时配置预装 dshmarket，并能访问 GitHub。脚本在市场卡片添加作者索引，逐一输入 16 个查询和无关对照词，然后安装，检查依赖声明的提交。脚本使用中文界面。
-5. `PL_TEST_INSTALL=file` 需要 `PL_INSTALL_SOURCE` 指向原版安装包的完整路径。脚本先检查 SHA-256，随后通过 DSH 的「添加插件」安装并启用。可预先将包管理器设为离线。便携包的实际测试还将首页复制出的路径交给此入口。
-6. 未设置 `PL_TEST_INSTALL` 时为已装插件的启动检查，可用于重启复测。三种模式均需通过模拟 96 孔板、样本数值、单孔标记、图表导出和汇总检查。
+4. `PL_TEST_INSTALL=public` 需要全新的临时配置，只预装 dshmarket，保留默认目录。市场 1.88.8 和 1.89.1 均已实测。脚本检查 16 个检索词、无关词、作者、确认框中的下载地址、实际依赖来源、包版本和锁文件完整性。此前运行过其他目录测试时，请另建一份配置。
+5. `PL_TEST_INSTALL=catalog` 需要在临时配置预装 dshmarket，并能访问 GitHub。脚本在市场卡片添加作者索引，逐一输入 16 个查询和无关对照词，然后安装，检查依赖声明的提交。脚本使用中文界面。
+6. `PL_TEST_INSTALL=file` 需要 `PL_INSTALL_SOURCE` 指向原版安装包的完整路径。脚本先检查 SHA-256，随后通过 DSH 的「添加插件」安装并启用。可预先将包管理器设为离线。便携包的实际测试还将首页复制出的路径交给此入口。
+7. 未设置 `PL_TEST_INSTALL` 时为已装插件的启动检查，可用于重启复测。所有模式均需通过模拟 96 孔板、样本数值、单孔标记、图表导出和汇总检查。
+
+可另设 `PL_TEST_FILES=1`，在已安装的插件中执行三组原始文件验收。用 `docs/qa-requirements.txt` 的依赖执行 `python scripts/fixtures.py <测试主目录>/fixtures`。此模式按生成脚本的已知孔位记录确认使用范围，仅限上述模拟数据。检查 Excel 和 CSV 导入、模拟 PDF 提取、尚未分配的孔阻止确认、按已知布局标记未使用孔、复核权重及 15 次下载。重新读取导出的项目并核对 BCA、ELISA、CCK-8 数值，记录文件分析期间浏览器发出的外部请求。可用 `python scripts/check-windows-files.py <测试主目录>` 独立打开三份 XLSX，按合成输入的已知期望值核对样本、超量程、剂量曲线和文件链接。
 
 测试结束后检查 `passed.txt`、`dose.svg`、截图及退出状态。测试输出留在独立目录内。比较 `lib/client.js`、`index.js`、`src/engine.js`、`src/math.js`、`cordis.patch.yml` 和 `skills/platelens/SKILL.md` 与发布版本的哈希。
 

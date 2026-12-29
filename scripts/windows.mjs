@@ -158,6 +158,11 @@ try {
   await nav('结果质控')
   await btn('IC₅₀ 汇总').click()
   assert.match(await root.innerText(), /3\.986/)
+  if (process.env.PL_TEST_FILES === '1') {
+    phase = 'synthetic files'
+    const { checkFiles } = await import('./windows-files.mjs')
+    await checkFiles(pg, root)
+  }
   assert.deepEqual(errors, [])
   console.log('PASS SVG download, three curves overlay, pooled results, zero page errors')
   await writeFile('passed.txt', 'Windows DSH and Chromium ' + browser.browser().version() + '\n')

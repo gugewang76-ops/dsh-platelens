@@ -1,21 +1,34 @@
 # PlateLens 安装图解
 
-选择下面任意一个入口即可。图解使用 Windows 版 DeepSeek Harness 0.3.0-rc.5 的独立测试配置。截图中的 **作者索引** 由插件作者维护。社区公开目录的内容由该社区管理，[查看收录进度](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27270)。
+## 在 DSH 插件市场安装
 
-## 已有「插件市场」页签
+已收录至 [dshmarket 公共目录](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-platelens/)，**无需添加作者索引**。以下步骤已在 Windows 版 DeepSeek Harness 0.3.0-rc.5 的独立测试配置中使用插件市场 1.88.8 和 1.89.1 验证。
 
-1. 先在「插件 → 插件市场」搜索 `酶标仪` 或 `PlateLens`。如果已有来自 `gugewang76-ops` 的 `dsh-platelens`，直接进入第 3 步。
-2. 搜不到时，切到「插件 → 已安装」，打开「插件市场」卡片。在插件详情下方展开「查看插件市场版本与设置」和「高级」，找到「插件目录 → 添加目录」。粘贴以下地址，点击「添加」。第一次添加会显示读取到 1 个插件。
+1. 打开「插件 → 插件市场」。保持默认来源，输入 **酶标仪** 或 **PlateLens**。普通搜索即可。
+2. 在 `gugewang76-ops` 发布的 `dsh-platelens` 卡片上点击 **安装**。展开弹窗里的「安装命令」可查看来源，0.1.0 对应 [GitHub Release 预构建包](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/dsh-platelens-0.1.0.tgz)。核对后点 **确认安装**。
+3. 显示「已安装」后，从左栏打开「酶标仪数据分析助手」。如提示刷新，请先保存当前工作。如果安装窗口显示「立即启用」，请点击它。
+
+![在默认市场搜索酶标仪，结果卡片右上角显示安装按钮](images/public-market.png)
+
+首次打开会显示 96 孔 BCA 模拟项目。选择 S01，结果应为 **2.5 mg/mL**。进入「实验库」可以切换示例，点击「导入数据」可以加载自己的表格。退出或刷新前请使用「保存项目」下载项目文件。
+
+### 如何理解安装窗口的扫描提示
+
+安装前请核实发布者和下载来源。市场的静态扫描可能标出 `http://schemas.openxmlformats.org`。PlateLens 0.1.0 在生成 Excel 工作簿时用这些字符串标识 XML 命名空间和文件内部关系。该版本的离线导出测试覆盖 12 个示例，浏览器未向外部发起请求。在线安装需要下载插件，可选 DSH 模型会在确认后接收预览中的材料。详见[数据与隐私](../PRIVACY.md)。
+
+### 搜索没有结果时
+
+先清除筛选，回到「插件市场 → 发现」，刷新后重新搜索。可在[中文详情页](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-platelens/)核对作者和名称。网络无法访问 GitHub 时，使用下方的本地安装方式。若当前环境只有 DSH 自带的「发现」，使用下一节的方法。
+
+只有在需要备用来源时，才需打开「插件 → 已安装 → 插件市场」卡片，展开「查看插件市场版本与设置 → 高级 → 插件目录 → 添加目录」。粘贴下方作者索引地址并选择「添加」，再回到「插件市场」选择「全部来源」并搜索。
 
 ```text
 https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json
 ```
 
-![在插件市场的高级设置里粘贴作者目录地址](images/catalog-directory.png)
+![在插件市场的高级设置中添加备用作者目录](images/catalog-directory.png)
 
-3. 回到「插件市场」，选择「全部来源」或该作者目录。输入 `酶标仪`，核对包名、作者与版本，点击「安装 → 确认安装」。显示「已安装」后从左侧栏打开。若宿主提示刷新，先保存工作。
-
-![在 dshmarket 中以中文查到 dsh-platelens，标签显示作者索引](images/catalog-results.png)
+![使用备用目录时插件卡片会注明作者索引](images/catalog-results.png)
 
 ## 使用 DSH 自带的「发现」
 
@@ -86,4 +99,4 @@ dsh plugin --profile desktop add ./dsh-platelens-0.1.0.tgz
 
 **希望直接使用**　可下载 [PlateLens.html](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens.html)，带到目标设备，以新版 Chromium 浏览器打开。具备工作台与离线分析功能，不能调用 DSH 模型。切记在关闭页面前保存项目 JSON。
 
-[练习数据与模板](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [操作手册](GUIDE.md) · [公式和限制](../METHODS.md) · [隐私说明](../PRIVACY.md) · [社区收录进度](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27270)
+[练习数据与模板](https://github.com/gugewang76-ops/dsh-platelens/releases/download/v0.1.0/PlateLens-Examples-0.1.0.zip) · [操作手册](GUIDE.md) · [公式和限制](../METHODS.md) · [隐私说明](../PRIVACY.md) · [中文市场详情页](https://awesome-dsh-plugin.com/zh/p/gugewang76-ops/dsh-platelens/)

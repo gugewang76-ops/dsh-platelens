@@ -33,6 +33,7 @@ for (const name of [
   'market-get',
   'market-search',
   'market-installed',
+  'public-market',
   'catalog-directory',
   'catalog-results',
 ])
@@ -133,7 +134,7 @@ add(
       '请完整解压到自己的文件夹，双击「快速开始.html」。',
       '在无网络的电脑上，也可以用新版 Chromium 浏览器直接打开「发布」文件夹里的 PlateLens.html。',
       '在 Windows DSH 里使用时，请先点「快速开始」下方的「复制插件路径」，再到「插件 → 添加插件」粘贴地址，安装并立即启用。',
-      '也可以在「插件市场」的设置里进入「高级 → 插件目录 → 添加目录」，粘贴以下作者索引。回到市场搜索「酶标仪」即可。在 DSH 的「发现」入口也可添加同一地址。',
+      '在线安装请在「插件 → 插件市场」搜索「酶标仪」或「PlateLens」，选择 gugewang76-ops 的 dsh-platelens，点击「安装 → 确认安装」。以下作者索引仅供「发现」或备用目录使用。',
       'https://raw.githubusercontent.com/gugewang76-ops/dsh-platelens/main/index.json',
       '插件包位于「发布」文件夹，无需解压 tgz。可在 docs/INSTALL.html 查看安装图解。',
       '',
